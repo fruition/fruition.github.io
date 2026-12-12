@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #182a23;
+  background: #f7f8f2;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #a64720; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.08; }
+.wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  inset: .75rem auto auto .75rem;
+  padding: .6rem 1rem;
+  background: white;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+}
+.site-header { border-bottom: 1px solid #b9c9bd; }
+.brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+.brand span { color: #a64720; }
+nav { display: flex; gap: clamp(.75rem, 3vw, 2rem); }
+nav a, .site-footer > a:last-child { text-underline-offset: .24em; }
+
+.hero { padding-block: clamp(4rem, 12vw, 10rem); }
+.hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2.9rem, 8vw, 7rem);
+  font-weight: 750;
+  letter-spacing: -.075em;
+}
+.hero p { max-width: 36ch; font-size: clamp(1.15rem, 2.3vw, 1.55rem); margin: 1.5rem 0 2rem; }
+.button { display: inline-block; padding: .8rem 1.15rem; background: #203e30; color: white; text-decoration: none; }
+.button:hover { background: #345943; }
+.button span, .text-link span { padding-inline-start: .35rem; }
+
+.services { padding-block: 0 clamp(3.5rem, 8vw, 6rem); }
+.services h2, .equity h2 { font-size: clamp(1.9rem, 4vw, 3.4rem); letter-spacing: -.05em; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.service-grid article { border-top: 1px solid #b9c9bd; padding: 1rem 0; }
+.service-grid h3 { font-size: 1.22rem; margin-bottom: .55rem; }
+.service-grid p { max-width: 30ch; }
+
+.equity { background: #e6eee5; border-block: 1px solid #b9c9bd; }
+.equity > .wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.4rem 2rem;
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+.equity p { max-width: 44ch; font-size: 1.15rem; margin-bottom: 1rem; }
+.text-link { font-weight: 650; text-underline-offset: .24em; }
+
+@media (max-width: 32rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .site-header, .site-footer { padding-block: 1rem; }
+}
